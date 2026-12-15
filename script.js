@@ -39,6 +39,10 @@ const users = [
 const cardsContainer = document.querySelector(".cards");
 const input = document.querySelector(".inp");
 
+if (!cardsContainer || !input) {
+  throw new Error("User finder requires .cards and .inp elements.");
+}
+
 function createUserCard(user) {
   const card = document.createElement("div");
   card.className = "card";
@@ -85,8 +89,10 @@ function renderUsers(filteredUsers) {
 
 function filterUsers(query) {
   const normalizedQuery = query.trim().toLocaleLowerCase();
+  if (!normalizedQuery) return users;
+
   return users.filter(user =>
-    user.name.toLocaleLowerCase().includes(normalizedQuery)
+    `${user.name} ${user.bio}`.toLocaleLowerCase().includes(normalizedQuery)
   );
 }
 
