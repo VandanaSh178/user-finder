@@ -3,7 +3,10 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
+  height: auto;
+  box-sizing: border-box;
+  padding: 32px 20px;
   font-family: "Helvetica Neue", sans-serif;
 }
 
@@ -63,4 +66,27 @@ body {
   font-size: 14px;
   color: #ddd;
   line-height: 1.4;
+}
+
+.cards {
+  width: 100%;
+  max-width: 1100px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.inp {
+  width: min(100%, 420px);
+}
+
+.empty-state {
+  color: #ddd;
+  text-align: center;
+  padding: 24px;
+}
+
+@media (max-width: 480px) {
+  .card {
+    width: min(100%, 280px);
+  }
 }
